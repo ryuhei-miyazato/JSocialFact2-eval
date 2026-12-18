@@ -1,0 +1,13 @@
+# Compatible with the original evaluation bundle; Linux CUDA recommended for generation.
+# For a different CUDA/driver environment, install a matching PyTorch build first.
+torch==2.10.0
+torchvision==0.25.0
+transformers==5.17.0
+accelerate>=1.13.0,<2
+huggingface-hub>=1,<2
+safetensors
+sentencepiece
+protobuf
+pillow
+jinja2
+openai>=2,<3

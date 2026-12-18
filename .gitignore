@@ -1,0 +1,28 @@
+# Local environments and caches
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.cache/
+.env
+.env.*
+!.env.example
+.secrets/
+*.pem
+*.key
+*token*
+*secret*
+
+# Generated experiment outputs
+outputs/
+logs/
+slurm-*.out
+slurm-*.err
+*.log
+.DS_Store
+
+# Gated benchmark, private source posts and local run artifacts
+/data/
+*.jsonl
+*.source.json
+/.huggingface/

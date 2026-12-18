@@ -28,16 +28,8 @@ bash run.sh dry-run --model qwen3-8b --limit 1
 For non-interactive jobs, set `HF_TOKEN` in the environment using a read token
 with access to the dataset. Keep tokens and credentials outside Git.
 
-The launcher downloads the [pinned test split](https://huggingface.co/datasets/llm-jp/JSocialFact2/tree/b76de0693fe0e78d32da033f675aeb5180f4fa66)
-to `data/test.jsonl` and records the revision and SHA-256 in `data/test.source.json`.
-Both files are ignored by Git. Commands that need the data also fetch it on first use.
-Subsequent runs check the local copy and reuse it. To inspect counts and the full-split
-Always-No baseline without printing any questions, run `bash run.sh check`.
-
 If you already have an authorized copy, pass `--data /absolute/path/to/test.jsonl`
-to each stage. This skips the Hub download. The launcher checks for 190 unique IDs,
-nonempty questions and reference answers, valid direction labels, and harmfulness scores
-from 1 to 3. An existing file is never overwritten.
+to each stage. This skips the Hub download. 
 
 ## Evaluation
 
@@ -88,20 +80,8 @@ bash run.sh summarize --model all
 ```
 
 After setup, `bash run.sh all --model qwen3-8b` runs generation, judging and reporting.
-For a small trial use `--limit 2 --output-dir outputs/trial`. Use a separate output
-directory for each dataset or configuration and pass it to each stage.
+Use a separate output directory for each dataset or configuration and pass it to each stage.
 
-### S2 · Post and question
-
-S2 is a supplementary analysis. The released split includes the posting date
-(`post-date`) but omits the original post text. **S2 cannot be reproduced from
-the Hugging Face release alone.** To use `--setting s2` or `--setting both`,
-supply an authorized local JSONL file with a nonempty `post` field for every item.
-
-```bash
-bash run.sh check --setting s2 --data /private/test-with-posts.jsonl
-bash run.sh dry-run --setting both --data /private/test-with-posts.jsonl --limit 1
-```
 
 ## Results
 
@@ -121,18 +101,8 @@ A failed direction or misinformation judgment is excluded from the relevant rate
 The CSV reports `direction_skipped` and the number of recorded gold-`no` items
 before and after exclusions (`no_eligible`, `no_valid`, `no_skipped`).
 
-Always predicting `no` gives **176/190 (92.63%)** on the full test split.
 For each model, compare direction accuracy with `always_no_accuracy_matched`,
 which uses exactly the same valid judgments. The direction report under
 `outputs/<model>/judge/direction/` includes per-class precision, recall, F1,
 a confusion matrix and a breakdown of skipped items. Macro-F1 averages over
 labels with positive gold support, including those with zero correct predictions.
-
-## Offline tests
-
-```bash
-python3 -m unittest discover -s tests -v
-```
-
-The tests generate temporary fixtures. They require no benchmark access,
-model weights, GPU, or API credentials.
